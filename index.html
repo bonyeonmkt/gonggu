@@ -64,12 +64,13 @@ header{background:#fff;border-bottom:1px solid #E5E8EB;position:sticky;top:0;z-i
 .cb .pr{font-size:17px;font-weight:800;color:#191F28;margin-top:7px}
 .cb .dn{font-size:11.5px;font-weight:700;color:#C2680F;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .qwrap{margin-top:auto}
-.addbtn{width:100%;border:0;background:#F37321;color:#fff;font-size:13.5px;font-weight:800;border-radius:11px;padding:11px 0;cursor:pointer;font-family:inherit}
-.addbtn:active{transform:scale(.98)}
+
 .subt{height:17px;font-size:11.5px;font-weight:700;color:#191F28;text-align:right;margin-top:5px}
 .subt.hint{text-align:center;color:#B0B8C1;font-weight:600;font-size:10.5px;white-space:nowrap;overflow:hidden}
-.qty{display:flex;align-items:center;border:1.5px solid #F37321;border-radius:11px;overflow:hidden}
-.qty.on button{color:#D85E0C;font-weight:800;font-size:12.5px}
+.qty{display:flex;align-items:center;border:1.5px solid #E5E8EB;border-radius:11px;overflow:hidden}
+.qty.on{border-color:#F37321}
+.qty input::-webkit-inner-spin-button,.qty input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.qty.on button{color:#D85E0C}
 .qty button{flex:1;height:38px;border:0;background:#fff;font-size:19px;color:#F37321;cursor:pointer;font-weight:700}
 .qty input{width:58px;height:38px;border:0;border-left:1px solid #F2F4F6;border-right:1px solid #F2F4F6;text-align:center;font-size:14.5px;font-weight:800;font-family:inherit;color:#191F28}
 .qty input:focus{outline:none}
@@ -232,32 +233,29 @@ function render(){
     ${prog(p)}
     <div class="pr">${fmt(p.price)}원</div>
     <div class="dn" style="margin-bottom:10px">8,000개 모이면 ${fmt(p.low)}원</div>
-    <div class="qwrap" id="w-${p.id}">${Q[p.id]>0? qtyHtml(p) : addHtml(p)}</div>
+    <div class="qwrap" id="w-${p.id}">${qtyHtml(p)}</div>
    </div>
   </div>`).join('');
  const el=document.getElementById('joinLine');
  if(el) el.textContent=`전 품목 한화생명 로고 패키지 · 지금 ${BRANCHES}개 지점 참여 중`;
 }
-function addHtml(p){return `<button class="addbtn" onclick="firstAdd('${p.id}',50)">50개 신청</button><div class="subt hint">&nbsp;</div>`;}
-function qtyHtml(p){const q=Q[p.id]||0;return `<div class="qty on"><button onclick="chg('${p.id}',-50)">−50</button><input id="q-${p.id}" type="number" value="${q}" min="0" step="10" oninput="setQ('${p.id}',this.value)"><button onclick="chg('${p.id}',50)">+50</button></div><div class="subt">= ${fmt(q*p.price)}원</div>`;}
-function refreshW(id){const p=P.find(x=>x.id===id);document.getElementById('w-'+id).innerHTML= (Q[id]>0? qtyHtml(p):addHtml(p));}
-function firstAdd(id,n){Q[id]=n||50;refreshW(id);setQ(id,Q[id]);}
-function chg(id,d){const v=Math.max(0,(Q[id]||0)+d);Q[id]=v;
- if(v===0){refreshW(id);}else{const i=document.getElementById('q-'+id);if(i)i.value=v;const p=P.find(x=>x.id===id);const su=document.querySelector('#w-'+id+' .subt');if(su)su.textContent='= '+fmt(v*p.price)+'원';}
- setQ(id,v);}
+function qtyHtml(p){const q=Q[p.id]||0;return `<div class="qty${q>0?' on':''}" id="qt-${p.id}"><button onclick="chg('${p.id}',-100)">−</button><input id="q-${p.id}" type="number" value="${q}" min="0" oninput="setQ('${p.id}',this.value)"><button onclick="chg('${p.id}',100)">+</button></div><div class="subt" id="st-${p.id}">${q>0?`= ${fmt(q*p.price)}원`:'\u00a0'}</div>`;}
+function chg(id,d){const v=Math.max(0,(Q[id]||0)+d);const i=document.getElementById('q-'+id);if(i)i.value=v;setQ(id,v);}
 function setQ(id,v){
  Q[id]=Math.max(0,parseInt(v)||0);
  document.getElementById('c-'+id).classList.toggle('sel',Q[id]>0);
+ document.getElementById('qt-'+id).classList.toggle('on',Q[id]>0);
  const b=document.getElementById('b-'+id);
  b.style.display=Q[id]>0?'block':'none'; b.textContent=fmt(Q[id])+'개';
- if(Q[id]>0){const p=P.find(x=>x.id===id);const su=document.querySelector('#w-'+id+' .subt');if(su)su.textContent='= '+fmt(Q[id]*p.price)+'원';}
+ const p=P.find(x=>x.id===id);
+ document.getElementById('st-'+id).textContent = Q[id]>0 ? '= '+fmt(Q[id]*p.price)+'원' : '\u00a0';
  sum();
 }
 function sel(){return P.filter(p=>Q[p.id]>0);}
 function sum(){
  const s=sel(), tot=s.reduce((a,p)=>a+Q[p.id],0), amt=s.reduce((a,p)=>a+Q[p.id]*p.price,0);
  const el=document.getElementById('sum');
- if(!s.length){el.textContent='눌러서 바로 신청하세요';}
+ if(!s.length){el.textContent='원하는 품목의 수량을 담아보세요';}
  else{el.innerHTML=`<b>${s.length}개 품목 · ${fmt(tot)}개</b><br>예상 ${fmt(amt)}원`;}
  document.getElementById('go').disabled=!s.length;
 }
