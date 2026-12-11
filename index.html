@@ -26,8 +26,9 @@ header{background:#fff;border-bottom:1px solid #E5E8EB;position:sticky;top:0;z-i
 .hd .chip{margin-left:auto;background:#FDEEE2;color:#D85E0C;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;white-space:nowrap;flex-shrink:0}
 @media(max-width:374px){.hd{gap:6px;padding:12px 12px}.hd .logo{font-size:15px}.hd img{height:19px!important}.hd .chip{font-size:10.5px;padding:5px 9px}.gp .st1{font-size:10.5px;letter-spacing:-0.2px}.gp .st1 b{font-size:12px}.gp .st1 b.o{font-size:10px;letter-spacing:-0.3px}.dn2{font-size:10px;margin-left:4px}}
 .hero{background:#fff;border-radius:18px;padding:14px 16px 14px;margin-top:10px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
-.fab{position:fixed;right:14px;bottom:96px;width:46px;height:46px;border-radius:50%;background:#F37321;box-shadow:0 4px 14px rgba(216,94,12,.45);border:0;z-index:40;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.fab:active{transform:scale(.94)}
+.bi button.shb{flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:#fff;border:1.5px solid #F37321;display:flex;align-items:center;justify-content:center;cursor:pointer;margin:0 9px 0 auto;padding:0}
+.bi button.shb:active{background:#FFF3E9}
+.bi button#go{margin-left:0}
 .ce{border:1px solid #E5E8EB;border-radius:8px;padding:8px 10px;font-size:12.5px;font-family:inherit;margin-top:4px;width:100%;box-sizing:border-box}
 .cgrid label{display:block;font-size:11.5px;font-weight:700;color:#4E5968;margin-bottom:10px}
 .cgrid .hint{color:#B0B8C1;font-weight:600}
@@ -86,7 +87,7 @@ header{background:#fff;border-bottom:1px solid #E5E8EB;position:sticky;top:0;z-i
 .strk{color:#B0B8C1;text-decoration:line-through;font-size:0.68em;font-weight:700;margin-right:5px}
 .pr.drop{color:#D85E0C}
 .dn b{color:#D85E0C}
-.cbadge{position:absolute;top:10px;left:10px;background:rgba(25,25,23,.68);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:4.5px 10px;letter-spacing:.2px}
+.cntband{position:absolute;left:0;right:0;bottom:0;background:rgba(23,21,19,.5);backdrop-filter:blur(3px);color:#fff;font-size:11.5px;font-weight:700;text-align:center;padding:5.5px 0}
 .qbadge{position:absolute;top:10px;right:10px;background:#F37321;color:#fff;font-size:12.5px;font-weight:800;border-radius:999px;padding:5px 11px;display:none;box-shadow:0 2px 8px rgba(243,115,33,.35)}
 .cb{padding:12px 13px 13px;display:flex;flex-direction:column;flex:1}
 .cb .nm{font-size:14.5px;font-weight:800;line-height:1.3;letter-spacing:-0.3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em;word-break:keep-all}
@@ -207,13 +208,13 @@ header{background:#fff;border-bottom:1px solid #E5E8EB;position:sticky;top:0;z-i
 
 <div class="bar"><div class="bi">
  <div class="s" id="sum">품목을 담아 주세요</div>
+ <button class="shb" onclick="shareLink()" aria-label="링크 공유"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="18" cy="5" r="2.6" stroke="#D85E0C" stroke-width="2"/><circle cx="6" cy="12" r="2.6" stroke="#D85E0C" stroke-width="2"/><circle cx="18" cy="19" r="2.6" stroke="#D85E0C" stroke-width="2"/><path d="M8.4 10.8 15.6 6.3M8.4 13.2l7.2 4.5" stroke="#D85E0C" stroke-width="2"/></svg></button>
  <button id="go" onclick="openSheet()" disabled>공구 신청하기</button>
 </div></div>
 
 <div class="dim" id="dim">
  <div class="sheet" id="sheetBody"></div>
 </div>
-<button class="fab" onclick="shareLink()" aria-label="링크 공유"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><circle cx="18" cy="5" r="2.6" stroke="#fff" stroke-width="2"/><circle cx="6" cy="12" r="2.6" stroke="#fff" stroke-width="2"/><circle cx="18" cy="19" r="2.6" stroke="#fff" stroke-width="2"/><path d="M8.4 10.8 15.6 6.3M8.4 13.2l7.2 4.5" stroke="#fff" stroke-width="2"/></svg></button>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -268,8 +269,7 @@ function render(){
  document.getElementById('grid').innerHTML=sorted.map(p=>`
   <div class="card${Q[p.id]>0?' sel':''}${(ACC[p.id]||0)>=GOAL?' ok':''}" id="c-${p.id}">
    <div class="imw"><img src="${IMG[p.id]}" alt="">
-    ${(ACC[p.id]||0)>0?`<div class="cbadge">${fmt(ACC[p.id])}개 주문</div>`:''}
-    ${(ACC[p.id]||0)>=GOAL?'<div class="okband"><b>✓</b>제작 확정</div>':''}
+    ${(ACC[p.id]||0)>=GOAL?`<div class="okband"><b>✓</b>제작 확정 · ${fmt(ACC[p.id])}개</div>`:((ACC[p.id]||0)>0?`<div class="cntband">${fmt(ACC[p.id])}개 주문</div>`:'')}
     <div class="qbadge" id="b-${p.id}" style="${Q[p.id]>0?'display:block':''}">${Q[p.id]>0?fmt(Q[p.id])+'개':''}</div></div>
    <div class="cb">
     <div class="nm">${p.name}</div>
