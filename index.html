@@ -26,8 +26,8 @@ header{background:#fff;border-bottom:1px solid #E5E8EB;position:sticky;top:0;z-i
 .hd .chip{margin-left:auto;background:#FDEEE2;color:#D85E0C;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;white-space:nowrap;flex-shrink:0}
 @media(max-width:374px){.hd{gap:6px;padding:12px 12px}.hd .logo{font-size:15px}.hd img{height:19px!important}.hd .chip{font-size:10.5px;padding:5px 9px}.gp .st1{font-size:10.5px}.gp .st1 b{font-size:12px}.dn2{font-size:10px;margin-left:4px}}
 .hero{background:#fff;border-radius:20px;padding:20px 20px 16px;margin-top:14px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
-.shr{margin-top:13px;width:100%;background:#fff;border:1.5px solid #F37321;color:#D85E0C;font-weight:800;font-size:13px;border-radius:11px;padding:10px 0;cursor:pointer;font-family:inherit}
-.shr:active{background:#FFF3E9}
+.fab{position:fixed;right:14px;bottom:96px;width:46px;height:46px;border-radius:50%;background:#F37321;box-shadow:0 4px 14px rgba(216,94,12,.45);border:0;z-index:40;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.fab:active{transform:scale(.94)}
 .hero h1{font-size:20.5px;font-weight:800;line-height:1.35;letter-spacing:-0.4px;word-break:keep-all}
 .hero h1 b{color:#F37321}
 .hero .sb{font-size:13px;color:#6B7684;margin-top:6px;line-height:1.55;word-break:keep-all}
@@ -54,7 +54,9 @@ header{background:#fff;border-bottom:1px solid #E5E8EB;position:sticky;top:0;z-i
 .okband{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(90deg,#F37321,#D85E0C);color:#fff;font-size:14px;white-space:nowrap;font-weight:800;text-align:center;padding:9px 0;letter-spacing:0.5px;box-shadow:0 -2px 10px rgba(216,94,12,.25)}
 .okband b{font-weight:900;margin-right:4px}
 .gp{margin-top:8px}
-.gp .st1{font-size:11.5px;color:#6B7684;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gp .st1{font-size:11.5px;color:#6B7684;display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.gp .st1 .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gp .st1 .r{font-size:10.5px;font-weight:800;color:#D85E0C;white-space:nowrap;flex-shrink:0}
 .gp .st1 b{font-size:13px;font-weight:800;color:#191F28}
 .gp .st1 b.o{font-size:11.5px;color:#D85E0C}
 .gp.hot .st1 b{color:#D85E0C}
@@ -163,7 +165,6 @@ header{background:#fff;border-bottom:1px solid #E5E8EB;position:sticky;top:0;z-i
    <div class="lb"><span style="left:62.5%">5,000개<b>제작 확정</b></span><span style="left:100%">8,000개<b class="o">단가 인하</b></span></div>
   </div>
   <div class="join" id="joinLine"></div>
-  <button class="shr" onclick="shareLink()">옆 지점에 알리기 · 링크 공유</button>
  </div>
 
  <div class="sec"><h2 id="secTitle">12월 3주차 공구 목록</h2><span></span></div>
@@ -194,6 +195,7 @@ header{background:#fff;border-bottom:1px solid #E5E8EB;position:sticky;top:0;z-i
 <div class="dim" id="dim">
  <div class="sheet" id="sheetBody"></div>
 </div>
+<button class="fab" onclick="shareLink()" aria-label="링크 공유"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><circle cx="18" cy="5" r="2.6" stroke="#fff" stroke-width="2"/><circle cx="6" cy="12" r="2.6" stroke="#fff" stroke-width="2"/><circle cx="18" cy="19" r="2.6" stroke="#fff" stroke-width="2"/><path d="M8.4 10.8 15.6 6.3M8.4 13.2l7.2 4.5" stroke="#fff" stroke-width="2"/></svg></button>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -232,16 +234,14 @@ function dynHtml(p){
  const v=ACC[p.id]||0, q=Q[p.id]||0, t=v+q;
  const pct=Math.min(100,v/DROP*100);
  const mpct=Math.max(0,Math.min(100,t/DROP*100)-pct);
- let st;
- if(v>=DROP){st=`<b>${fmt(v)}개</b> · <b class="o">최저 단가 적용!</b>`;}
- else if(t>=DROP){st=`<b class="o">내 수량으로 단가 인하!</b>`;}
- else if(v>=GOAL){st=`<b>${fmt(v)}개</b> · <b class="o">✓ 제작 확정</b>`;}
- else if(t>=GOAL){st=`<b class="o">내 수량으로 제작 확정!</b>`;}
- else{st=window.innerWidth<375?`<b>${fmt(v+q)}</b> / ${fmt(GOAL)}개`:`<b>${fmt(v+q)}</b> / ${fmt(GOAL)}개 모이면 제작`;}
  const drop=t>=DROP;
+ let L,R;
+ if(drop){L=`<b class="o">8,000개 달성 — 단가 인하!</b>`;R='';}
+ else if(window.innerWidth<375){L=`<b>${fmt(t)}</b>개`;R=`▼${fmt(p.low)}원`;}
+ else{L=`<b>${fmt(t)}</b> / 8,000개`;R=`▼ ${fmt(p.low)}원`;}
  const pr = drop? `<span class="strk">${fmt(p.price)}원</span>${fmt(p.low)}원<span class="dn2">개당 ${fmt(p.price-p.low)}원 ↓</span>`
-                : `${fmt(p.price)}원<span class="dn2">최저 ${fmt(p.low)}원</span>`;
- return `<div class="gp${v>=GOAL?' hot':''}"><div class="st1">${st}</div>
+                : `${fmt(p.price)}원`;
+ return `<div class="gp${v>=GOAL?' hot':''}"><div class="st1"><span class="l">${L}</span>${R?`<span class="r">${R}</span>`:''}</div>
   <div class="gb${v>=DROP?' ok max':(v>=GOAL?' ok':'')}" style="margin-top:5px"><i style="width:${pct}%"></i>${mpct>0?`<i class="mine" style="left:${pct}%;width:${mpct}%"></i>`:''}<em></em></div></div>
  <div class="pr${drop?' drop':''}" style="margin-bottom:10px">${pr}</div>`;
 }
