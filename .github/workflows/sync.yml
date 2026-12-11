@@ -11,8 +11,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          curl -fL -o index.html "https://a74467d6-4af7-40e1-9747-39c77f86915b.frame.claudeusercontent.com/_f/1797002787-fca6/index.html"
-          curl -fL -o thumb.png "https://a74467d6-4af7-40e1-9747-39c77f86915b.frame.claudeusercontent.com/_f/1797002787-fca6/thumb.png"
+          curl -fL -o index.html "https://a74467d6-4af7-40e1-9747-39c77f86915b.frame.claudeusercontent.com/_f/1797004209-0d7c/index.html"
+          curl -fL -o thumb.png "https://a74467d6-4af7-40e1-9747-39c77f86915b.frame.claudeusercontent.com/_f/1797004209-0d7c/thumb.png"
           head -c 100 index.html; file thumb.png
           git config user.name gonggu-bot
           git config user.email gonggu-bot@users.noreply.github.com
