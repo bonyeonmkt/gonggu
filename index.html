@@ -25,7 +25,7 @@ header{background:#fff;border-bottom:1px solid #E5E8EB;position:sticky;top:0;z-i
 .hd .adm{display:none;margin-left:auto;background:#191F28;color:#fff;border:0;border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
 .hd .chip{margin-left:auto;background:#FDEEE2;color:#D85E0C;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;white-space:nowrap;flex-shrink:0}
 @media(max-width:374px){.hd{gap:6px;padding:12px 12px}.hd .logo{font-size:15px}.hd img{height:19px!important}.hd .chip{font-size:10.5px;padding:5px 9px}.gp .st1{font-size:10.5px;letter-spacing:-0.2px}.gp .st1 b{font-size:12px}.gp .st1 b.o{font-size:10px;letter-spacing:-0.3px}.dn2{font-size:10px;margin-left:4px}}
-.hero{background:#fff;border-radius:20px;padding:20px 20px 16px;margin-top:14px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.hero{background:#fff;border-radius:18px;padding:14px 16px 14px;margin-top:10px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
 .fab{position:fixed;right:14px;bottom:96px;width:46px;height:46px;border-radius:50%;background:#F37321;box-shadow:0 4px 14px rgba(216,94,12,.45);border:0;z-index:40;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .fab:active{transform:scale(.94)}
 .ce{border:1px solid #E5E8EB;border-radius:8px;padding:8px 10px;font-size:12.5px;font-family:inherit;margin-top:4px;width:100%;box-sizing:border-box}
@@ -37,12 +37,12 @@ header{background:#fff;border-bottom:1px solid #E5E8EB;position:sticky;top:0;z-i
 .cth span{font-size:10.5px;font-weight:700;color:#8B95A1}
 .hero h1{font-size:20.5px;font-weight:800;line-height:1.35;letter-spacing:-0.4px;word-break:keep-all}
 .hero h1 b{color:#F37321}
-.hero .sb{font-size:13px;color:#6B7684;margin-top:6px;line-height:1.55;word-break:keep-all}
-.howto{margin-top:16px;padding:0 34px 0 2px}
+.hero .sb{font-size:12.5px;color:#6B7684;margin-top:5px;line-height:1.5;word-break:keep-all;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.howto{margin-top:10px;padding:0 34px 0 2px}
 .howto .tr{height:7px;border-radius:4px;background:#F2F4F6;position:relative}
 .howto .tr i{position:absolute;left:0;top:0;bottom:0;width:38%;border-radius:4px;background:linear-gradient(90deg,#F9C9A3,#F37321)}
 .howto .tr em{position:absolute;top:-3.5px;width:14px;height:14px;border-radius:50%;background:#fff;border:3.5px solid #F37321;transform:translateX(-50%)}
-.howto .lb{position:relative;height:36px;margin-top:7px}
+.howto .lb{position:relative;height:32px;margin-top:6px}
 .howto .lb span{position:absolute;transform:translateX(-50%);text-align:center;font-size:11px;color:#8B95A1;line-height:1.35;white-space:nowrap}
 .howto .lb span b{display:block;font-size:11.5px;color:#191F28}
 .howto .lb span b.o{color:#D85E0C}
@@ -50,6 +50,7 @@ header{background:#fff;border-bottom:1px solid #E5E8EB;position:sticky;top:0;z-i
 .join::before{content:"";width:7px;height:7px;border-radius:50%;background:#F37321}
 .uni{margin-top:12px;background:#F8F9FA;border-radius:12px;padding:10px 13px;font-size:12.5px;font-weight:700;color:#6B7684}
 .sec{margin:20px 4px 10px;display:flex;align-items:baseline;justify-content:space-between}
+.sec span{font-size:11.5px;color:#D85E0C;font-weight:700}
 .sec h2{font-size:16.5px;font-weight:800}
 .sec span{font-size:12px;color:#8B95A1}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -58,7 +59,11 @@ header{background:#fff;border-bottom:1px solid #E5E8EB;position:sticky;top:0;z-i
 .card.ok .cb{background:linear-gradient(180deg,#FFF6EE, #fff 55%)}
 .card .imw{position:relative}
 .card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-.okband{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(90deg,#F37321,#D85E0C);color:#fff;font-size:14px;white-space:nowrap;font-weight:800;text-align:center;padding:9px 0;letter-spacing:0.5px;box-shadow:0 -2px 10px rgba(216,94,12,.25)}
+.okband{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(90deg,#F37321,#D85E0C);color:#fff;font-size:14px;white-space:nowrap;font-weight:800;text-align:center;padding:9px 0;letter-spacing:0.5px;box-shadow:0 -2px 10px rgba(216,94,12,.25);overflow:hidden}
+.okband::after{content:'';position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg);animation:okShine 6s ease-in-out .6s infinite}
+@keyframes okShine{0%{left:-60%}10%{left:120%}100%{left:120%}}
+.card.ok{animation:okGlow 1.8s ease .3s 1}
+@keyframes okGlow{0%{box-shadow:0 1px 4px rgba(0,0,0,.04)}35%{box-shadow:0 0 26px rgba(243,115,33,.5)}100%{box-shadow:0 1px 4px rgba(0,0,0,.04)}}
 .okband b{font-weight:900;margin-right:4px}
 .gp{margin-top:8px}
 .gp .st1{font-size:11.5px;color:#6B7684;display:flex;justify-content:space-between;align-items:baseline;gap:6px}
@@ -167,13 +172,12 @@ header{background:#fff;border-bottom:1px solid #E5E8EB;position:sticky;top:0;z-i
 
 <div class="mv" id="mainView">
  <div class="hero">
-  <h1 id="heroH1">겨울 활동물품, <b>모아서 싸게</b> 삽니다</h1>
-  <div class="sb" id="heroSub">원하는 품목에 수량만 담으면 끝. 지점이 모일수록 단가가 내려갑니다.</div>
+  <h1 id="heroH1">겨울 활동물품 제작, <b>모일수록 더 싸게</b></h1>
+  <div class="sb" id="heroSub">원하는 품목에 수량만 담으면 신청 완료예요</div>
   <div class="howto">
    <div class="tr"><i></i><em style="left:62.5%"></em><em style="left:100%"></em></div>
    <div class="lb"><span style="left:62.5%">5,000개<b>제작 확정</b></span><span style="left:100%">8,000개<b class="o">단가 인하</b></span></div>
   </div>
-  <div class="join" id="joinLine"></div>
  </div>
 
  <div class="sec"><h2 id="secTitle">12월 3주차 공구 목록</h2><span></span></div>
@@ -274,8 +278,8 @@ function render(){
     <div class="qwrap" id="w-${p.id}">${qtyHtml(p)}</div>
    </div>
   </div>`).join('');
- const el=document.getElementById('joinLine');
- if(el) el.textContent=`전 품목 한화생명 로고 패키지 · 지금 ${BRANCHES}개 지점 참여 중`;
+ const el=document.querySelector('.sec span');
+ if(el) el.textContent=`지금 ${BRANCHES}개 지점 참여 중`;
 }
 function qtyHtml(p){const q=Q[p.id]||0;return `<div class="qty${q>0?' on':''}" id="qt-${p.id}"><button onclick="chg('${p.id}',-100)">−</button><input id="q-${p.id}" type="number" value="${q}" min="0" oninput="setQ('${p.id}',this.value)"><button onclick="chg('${p.id}',100)">+</button></div><div class="subt" id="st-${p.id}">${q>0?`= ${fmt(q*effPrice(p))}원`:'\u00a0'}</div>`;}
 function chg(id,d){const v=Math.max(0,(Q[id]||0)+d);const i=document.getElementById('q-'+id);if(i)i.value=v;setQ(id,v);}
@@ -389,6 +393,7 @@ function updChip(){
  document.getElementById('roundChip').textContent= d>0? `${dl.getMonth()+1}/${dl.getDate()}(${wd}) 마감 · D-${d}` : '오늘 마감';
 }
 updChip();
+if(window.innerWidth<375){document.getElementById('heroSub').textContent='수량만 담으면 신청 완료예요';}
 /* ---------- 문구 설정 시트 ---------- */
 const CFG_URL='https://docs.google.com/spreadsheets/d/1yPDOZmiopCpzTi1tcxAYXdy4V33PhJy5g2qlViC-TaY/gviz/tq?tqx=out:csv';
 function csvRows(t){
