@@ -416,8 +416,8 @@ function applyCfg(rows){
    if(p){ if(r[1]&&r[1].trim())p.name=r[1].trim(); if(r[2]&&r[2].trim())p.mt=r[2].trim();
      const pr=cfgNum(r[3]); if(pr)p.price=pr; const lo=cfgNum(r[4]); if(lo)p.low=lo;
      if(String(r[5]||'').trim()!=='')SEED[k]=cfgNum(r[5]); }
-   else if(k==='제목'&&r[1]){document.getElementById('heroH1').innerHTML=esc(r[1]).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');}
-   else if(k==='부제'&&r[1]){document.getElementById('heroSub').textContent=r[1];}
+   else if(k==='제목'&&r[1]&&r[1].trim()!=='겨울 활동물품, **모아서 싸게** 삽니다'){document.getElementById('heroH1').innerHTML=esc(r[1]).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');}
+   else if(k==='부제'&&r[1]&&r[1].trim()!=='원하는 품목에 수량만 담으면 끝. 지점이 모일수록 단가가 내려갑니다.'){document.getElementById('heroSub').textContent=r[1];}
    else if(k==='목록제목'&&r[1]){document.getElementById('secTitle').textContent=r[1];}
    else if(k==='마감일'&&r[1]){const m=String(r[1]).match(/(\d{4})[.\-\/](\d{1,2})[.\-\/](\d{1,2})/);
      if(m){DEADLINE=`${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}T12:00:00+09:00`;updChip();}}
