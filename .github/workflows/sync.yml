@@ -1,0 +1,21 @@
+name: sync
+on:
+  push:
+    paths: ['.github/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fL -o index.html "https://a74467d6-4af7-40e1-9747-39c77f86915b.frame.claudeusercontent.com/_f/1796985866-7d00/index.html"
+          curl -fL -o thumb.png "https://a74467d6-4af7-40e1-9747-39c77f86915b.frame.claudeusercontent.com/_f/1796985866-7d00/thumb.png"
+          head -c 100 index.html; file thumb.png
+          git config user.name gonggu-bot
+          git config user.email gonggu-bot@users.noreply.github.com
+          git add index.html thumb.png
+          git commit -m "sync page from source" || echo "no changes"
+          git push
