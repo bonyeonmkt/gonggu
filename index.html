@@ -48,7 +48,8 @@ header{background:#fff;border-bottom:1px solid #E5E8EB;position:sticky;top:0;z-i
 .card.sel{outline:2.5px solid #F37321;outline-offset:-2.5px}
 .card .imw{position:relative}
 .card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-.okbadge{position:absolute;top:10px;left:10px;background:#1A1917;color:#FFD9A8;font-size:11.5px;font-weight:800;border-radius:999px;padding:5px 11px}
+.okband{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(90deg,#F37321,#D85E0C);color:#fff;font-size:13.5px;white-space:nowrap;font-weight:800;text-align:center;padding:8px 0;letter-spacing:0.5px}
+.okband b{font-weight:900;margin-right:4px}
 .gp{margin-top:8px}
 .gp .ac{font-size:12.5px;font-weight:800;color:#191F28;white-space:nowrap}
 .gp .gs{font-size:10.5px;color:#8B95A1;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -71,8 +72,8 @@ header{background:#fff;border-bottom:1px solid #E5E8EB;position:sticky;top:0;z-i
 .qty.on{border-color:#F37321}
 .qty input::-webkit-inner-spin-button,.qty input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .qty.on button{color:#D85E0C}
-.qty button{flex:0 0 42px;height:38px;border:0;background:#fff;font-size:19px;color:#F37321;cursor:pointer;font-weight:700}
-.qty input{flex:1;min-width:0;height:38px;border:0;border-left:1px solid #F2F4F6;border-right:1px solid #F2F4F6;text-align:center;font-size:14.5px;font-weight:800;font-family:inherit;color:#191F28}
+.qty button{flex:1;min-width:0;height:38px;border:0;background:#fff;font-size:19px;color:#F37321;cursor:pointer;font-weight:700}
+.qty input{flex:2;min-width:0;height:38px;border:0;border-left:1px solid #F2F4F6;border-right:1px solid #F2F4F6;text-align:center;font-size:14.5px;font-weight:800;font-family:inherit;color:#191F28}
 .qty input:focus{outline:none}
 .foot{font-size:11.5px;color:#B0B8C1;text-align:center;margin:22px 0 8px;line-height:1.7}
 .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #E5E8EB;z-index:40}
@@ -141,8 +142,8 @@ header{background:#fff;border-bottom:1px solid #E5E8EB;position:sticky;top:0;z-i
 
 <div class="mv" id="mainView">
  <div class="hero">
-  <h1>겨울 활동물품, <b>모아서 싸게</b> 삽니다</h1>
-  <div class="sb">원하는 품목에 수량만 담으면 끝. 지점이 모일수록 단가가 내려갑니다.</div>
+  <h1 id="heroH1">겨울 활동물품, <b>모아서 싸게</b> 삽니다</h1>
+  <div class="sb" id="heroSub">원하는 품목에 수량만 담으면 끝. 지점이 모일수록 단가가 내려갑니다.</div>
   <div class="howto">
    <div class="tr"><i></i><em style="left:62.5%"></em><em style="left:100%"></em></div>
    <div class="lb"><span style="left:62.5%">5,000개<b>제작 확정</b></span><span style="left:100%">8,000개<b class="o">단가 인하</b></span></div>
@@ -150,7 +151,7 @@ header{background:#fff;border-bottom:1px solid #E5E8EB;position:sticky;top:0;z-i
   <div class="join" id="joinLine"></div>
  </div>
 
- <div class="sec"><h2>12월 3주차 공구 목록</h2><span></span></div>
+ <div class="sec"><h2 id="secTitle">12월 3주차 공구 목록</h2><span></span></div>
  <div class="grid" id="grid"></div>
  <div class="foot">수요 취합 후 담당자가 확정 단가와 일정을 안내드립니다.<br>신청 수량은 확정 전까지 변경하실 수 있어요.</div>
 </div>
@@ -199,10 +200,12 @@ const fmt=n=>n.toLocaleString('ko-KR');
 const Q={};
 // 표시용 누적 시작값 — 운영자 관리 화면이 열릴 때마다 실제 신청 합계로 자동 갱신됨
 const SEED={mask:3420,lens:2180,glove:1120,vacuum:420,sponge:5240,cable:1840,pill:2960,umb:640,pen:5870,bag:1560};
-const SEED_BR=23;
+let SEED_BR=23;
+let LAST_ITEMS=null, LAST_BR=0;
 let ACC=Object.assign({},SEED);
 let BRANCHES=SEED_BR;
 function applyTotals(items,branches){
+ LAST_ITEMS=items||LAST_ITEMS; LAST_BR=Math.max(LAST_BR,branches||0);
  Object.keys(SEED).forEach(k=>{ACC[k]=Math.max(SEED[k], (items&&+items[k])||0);});
  BRANCHES=Math.max(SEED_BR, branches||0);
 }
@@ -225,7 +228,7 @@ function render(){
  document.getElementById('grid').innerHTML=sorted.map(p=>`
   <div class="card${Q[p.id]>0?' sel':''}" id="c-${p.id}">
    <div class="imw"><img src="${IMG[p.id]}" alt="">
-    ${(ACC[p.id]||0)>=GOAL?'<div class="okbadge">제작 확정</div>':''}
+    ${(ACC[p.id]||0)>=GOAL?'<div class="okband"><b>✓</b>제작 확정</div>':''}
     <div class="qbadge" id="b-${p.id}" style="${Q[p.id]>0?'display:block':''}">${Q[p.id]>0?fmt(Q[p.id])+'개':''}</div></div>
    <div class="cb">
     <div class="nm">${p.name}</div>
@@ -330,11 +333,47 @@ async function shareLink(){
 let tmr=null;
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tmr);tmr=setTimeout(()=>t.classList.remove('on'),2400);}
 render();sum();
-(function(){
- const dl=new Date('2026-12-18T12:00:00+09:00');
+let DEADLINE='2026-12-18T12:00:00+09:00';
+function updChip(){
+ const dl=new Date(DEADLINE);
  const d=Math.max(0,Math.ceil((dl-Date.now())/86400000));
- document.getElementById('roundChip').textContent= d>0? `12/18(금) 마감 · D-${d}` : '오늘 마감';
-})();
+ const wd='일월화수목금토'[dl.getDay()];
+ document.getElementById('roundChip').textContent= d>0? `${dl.getMonth()+1}/${dl.getDate()}(${wd}) 마감 · D-${d}` : '오늘 마감';
+}
+updChip();
+/* ---------- 문구 설정 시트 ---------- */
+const CFG_URL='https://docs.google.com/spreadsheets/d/1yPDOZmiopCpzTi1tcxAYXdy4V33PhJy5g2qlViC-TaY/gviz/tq?tqx=out:csv';
+function csvRows(t){
+ const rows=[];let row=[],f='',q=false;
+ for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){ if(c==='"'){ if(t[i+1]==='"'){f+='"';i++;} else q=false; } else f+=c; }
+  else if(c==='"')q=true;
+  else if(c===','){row.push(f);f='';}
+  else if(c==='\n'){row.push(f);f='';rows.push(row);row=[];}
+  else if(c!=='\r')f+=c;}
+ if(f||row.length){row.push(f);rows.push(row);}
+ return rows;
+}
+const cfgNum=x=>parseInt(String(x||'').replace(/[^0-9]/g,''))||0;
+function applyCfg(rows){
+ try{
+  rows.forEach(r=>{
+   const k=(r[0]||'').trim(); if(!k||k.indexOf('품목ID')===0)return;
+   const p=P.find(x=>x.id===k);
+   if(p){ if(r[1]&&r[1].trim())p.name=r[1].trim(); if(r[2]&&r[2].trim())p.mt=r[2].trim();
+     const pr=cfgNum(r[3]); if(pr)p.price=pr; const lo=cfgNum(r[4]); if(lo)p.low=lo;
+     if(String(r[5]||'').trim()!=='')SEED[k]=cfgNum(r[5]); }
+   else if(k==='제목'&&r[1]){document.getElementById('heroH1').innerHTML=esc(r[1]).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');}
+   else if(k==='부제'&&r[1]){document.getElementById('heroSub').textContent=r[1];}
+   else if(k==='목록제목'&&r[1]){document.getElementById('secTitle').textContent=r[1];}
+   else if(k==='마감일'&&r[1]){const m=String(r[1]).match(/(\d{4})[.\-\/](\d{1,2})[.\-\/](\d{1,2})/);
+     if(m){DEADLINE=`${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}T12:00:00+09:00`;updChip();}}
+   else if(k==='참여지점수'){const b=cfgNum(r[1]); if(b)SEED_BR=b;}
+  });
+  applyTotals(LAST_ITEMS,LAST_BR); render(); sum();
+ }catch(e){}
+}
+fetch(CFG_URL).then(r=>r.ok?r.text():null).then(t=>{if(t)applyCfg(csvRows(t));}).catch(()=>{});
 document.getElementById('dim').addEventListener('click',e=>{if(e.target.id==='dim')closeSheet();});
 
 /* ---------- db & admin ---------- */
