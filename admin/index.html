@@ -136,9 +136,12 @@ let DOCS=[];
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600);}
 function login(){
  const prov=new fb.auth.GoogleAuthProvider();
+ prov.setCustomParameters({login_hint:ADMIN});
  fb.auth().signInWithPopup(prov).catch(e=>{
-  if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'||e.code==='auth/cancelled-popup-request')){fb.auth().signInWithRedirect(prov);}
-  else{const el=document.getElementById('loginErr');el.style.display='block';el.textContent='로그인 실패: '+(e&&e.message||e);}
+  const el=document.getElementById('loginErr');el.style.display='block';
+  if(e&&e.code==='auth/popup-blocked'){el.textContent='팝업이 차단됐어요. 주소창의 팝업 차단 표시를 눌러 허용한 뒤, 버튼을 다시 눌러주세요.';}
+  else if(e&&e.code==='auth/popup-closed-by-user'){el.textContent='로그인 창이 닫혔어요. 다시 눌러주세요.';}
+  else{el.textContent='로그인 실패: '+(e&&e.message||e);}
  });
 }
 fb.auth().onAuthStateChanged(u=>{
