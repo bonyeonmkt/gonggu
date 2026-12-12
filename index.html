@@ -377,9 +377,11 @@ const GOAL=5000, DROP=8000;
 const LAUNCH_TS=1797004000000; // 2026-12-11 실배포 시점 이전 테스트 데이터 무시
 let db=null, isAdmin=false, respDocs=[], subscribed=false;
 
-function effPrice(p){const t=(ACC[p.id]||0)+(Q[p.id]||0);return t>=DROPP(p)?p.low:p.price;}
+function myQ(id){const m=(window.LASTSUB&&window.LASTSUB.items&&+window.LASTSUB.items[id])||0;return m;}
+function addQ(id){return (Q[id]||0)-myQ(id);} /* 집계 대비 추가(±) 수량 */
+function effPrice(p){const t=(ACC[p.id]||0)+addQ(p.id);return t>=DROPP(p)?p.low:p.price;}
 function dynHtml(p){
- const v=ACC[p.id]||0, q=Q[p.id]||0, t=v+q;
+ const v=ACC[p.id]||0, q=Math.max(0,addQ(p.id)), t=v+q;
  const GP=GOALP(p), DP=DROPP(p);
  const pct=Math.min(100,v/DP*100);
  const mpct=Math.max(0,Math.min(100,t/DP*100)-pct);
@@ -420,7 +422,7 @@ function chg(id,d){const p=P.find(x=>x.id===id);const cur=Q[id]||0;let v;
 function clampQ(id){const p=P.find(x=>x.id===id);const v=Q[id]||0;
  if(v>0&&v<MOQ(p)){const i=document.getElementById('q-'+id);if(i)i.value=MOQ(p);setQ(id,MOQ(p));toast(`${p.name}는 최소 ${fmt(MOQ(p))}개부터예요`);}}
 const LVL={};
-function lvlOf(id){const p=P.find(x=>x.id===id);const t=(ACC[id]||0)+(Q[id]||0);return t>=DROPP(p)?2:(t>=GOALP(p)?1:0);}
+function lvlOf(id){const p=P.find(x=>x.id===id);const t=(ACC[id]||0)+Math.max(0,addQ(id));return t>=DROPP(p)?2:(t>=GOALP(p)?1:0);}
 function setQ(id,v){
  Q[id]=Math.max(0,parseInt(v)||0);
  document.getElementById('c-'+id).classList.toggle('sel',Q[id]>0);
