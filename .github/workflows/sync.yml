@@ -11,13 +11,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          curl -fL -o index.html "https://a74467d6-4af7-40e1-9747-39c77f86915b.frame.claudeusercontent.com/_f/1797062901-9f02/index.html"
-          curl -fL -o thumb.png "https://a74467d6-4af7-40e1-9747-39c77f86915b.frame.claudeusercontent.com/_f/1797062901-9f02/thumb.png"
+          curl -fL -o index.html "https://a74467d6-4af7-40e1-9747-39c77f86915b.frame.claudeusercontent.com/_f/1797064042-c78c/index.html"
+          curl -fL -o thumb.png "https://a74467d6-4af7-40e1-9747-39c77f86915b.frame.claudeusercontent.com/_f/1797064042-c78c/thumb.png"
           mkdir -p admin
-          curl -fL -o admin/index.html "https://a74467d6-4af7-40e1-9747-39c77f86915b.frame.claudeusercontent.com/_f/1797062901-9f02/admin.html"
+          curl -fL -o admin/index.html "https://a74467d6-4af7-40e1-9747-39c77f86915b.frame.claudeusercontent.com/_f/1797064042-c78c/admin.html"
       - run: |
           git config user.name bonyeonmkt
           git config user.email bonyeonmkt@users.noreply.github.com
           git add -A
-          git commit -m "sync 1797062901-9f02" || exit 0
+          git commit -m "sync 1797064042-c78c" || exit 0
           git push
