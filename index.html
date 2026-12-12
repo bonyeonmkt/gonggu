@@ -431,7 +431,12 @@ function setQ(id,v){
  b.style.display=Q[id]>0?'block':'none'; b.textContent=fmt(Q[id])+'개';
  const p=P.find(x=>x.id===id);
  document.getElementById('dyn-'+id).innerHTML=dynHtml(p);
- document.getElementById('st-'+id).innerHTML = Q[id]>0 ? '= '+fmt(Q[id]*effPrice(p))+'원' : (MOQ(p)>100?`<span class="mq">최소 ${fmt(MOQ(p))}개</span>`:'');
+ const my0=myQ(id);
+ let stx = Q[id]>0 ? '= '+fmt(Q[id]*effPrice(p))+'원' : (MOQ(p)>100?`<span class="mq">최소 ${fmt(MOQ(p))}개</span>`:'');
+ if(my0>0&&Q[id]!==my0){
+  stx = (Q[id]<my0?`<b style="color:#D22">${fmt(my0)} → ${fmt(Q[id])}개로 줄어요</b>`:`<b style="color:#D85E0C">${fmt(my0)} → ${fmt(Q[id])}개로 변경</b>`)+(Q[id]>0?' · '+stx:'');
+ }
+ document.getElementById('st-'+id).innerHTML = stx;
  const nl=lvlOf(id), ol=(id in LVL)?LVL[id]:lvlOf0(id);
  if(Q[id]>0&&nl>ol){
   if(nl===2)toast(`${fmt(DROPP(p))}개 달성! 단가가 ${fmt(p.low)}원으로 내려갔어요`);
