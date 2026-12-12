@@ -58,8 +58,12 @@ body{background:#F2F4F6;color:#191F28;font-size:15px;padding-bottom:40px}
 <body>
 <div class="login" id="loginBox">
  <div class="lg">공구 <b>관리</b></div>
- <p>본연마케팅 관리자 전용 화면입니다.<br>구글 계정으로 로그인해 주세요.</p>
+ <p>본연마케팅 관리자 전용 화면입니다.</p>
  <button class="gbtn" onclick="login()"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6 29.4 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6 29.4 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.7l6.2 5.2C36.9 40.4 44 35 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>구글로 로그인</button>
+ <div style="display:flex;align-items:center;gap:10px;margin:16px 0 12px;color:#C7CDD4;font-size:11px"><span style="flex:1;height:1px;background:#EBEEF1"></span>또는<span style="flex:1;height:1px;background:#EBEEF1"></span></div>
+ <input id="pwId" placeholder="아이디" autocomplete="username" style="width:100%;border:1.5px solid #E5E8EB;border-radius:12px;padding:12px 14px;font-size:14.5px;margin-bottom:8px;outline:none" onfocus="this.style.borderColor='#F37321'" onblur="this.style.borderColor='#E5E8EB'">
+ <input id="pwPw" type="password" placeholder="비밀번호" autocomplete="current-password" style="width:100%;border:1.5px solid #E5E8EB;border-radius:12px;padding:12px 14px;font-size:14.5px;margin-bottom:10px;outline:none" onfocus="this.style.borderColor='#F37321'" onblur="this.style.borderColor='#E5E8EB'" onkeydown="if(event.key==='Enter')pwLogin()">
+ <button onclick="pwLogin()" style="width:100%;border:0;background:#F37321;color:#fff;font-size:15px;font-weight:800;padding:13px;border-radius:12px;cursor:pointer">로그인</button>
  <div class="err" id="loginErr"></div>
 </div>
 
@@ -87,7 +91,7 @@ body{background:#F2F4F6;color:#191F28;font-size:15px;padding-bottom:40px}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
-const ADMIN='ceo@bonyeonmkt.com';
+const ADMINS=['ceo@bonyeonmkt.com','bonyeon@bonyeonmkt.com'];
 const fb=firebase;
 fb.initializeApp({apiKey:'AIzaSyDn20ZK-8AfwoQxEsFopE-asUR1iQ2xjMI',authDomain:'bonyeon-gonggu.firebaseapp.com',projectId:'bonyeon-gonggu',appId:'1:954559599157:web:8f95fcc886f721b714577c'});
 const db=fb.firestore();
@@ -134,9 +138,20 @@ fetch(CFG_URL).then(r=>r.ok?r.text():null).then(t=>{
 
 let DOCS=[];
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600);}
+function pwLogin(){
+ const id=(document.getElementById('pwId').value||'').trim().toLowerCase();
+ const pw=document.getElementById('pwPw').value||'';
+ const el=document.getElementById('loginErr');
+ if(!id||!pw){el.style.display='block';el.textContent='아이디와 비밀번호를 입력해 주세요.';return;}
+ const email=id.includes('@')?id:(id+'@bonyeonmkt.com');
+ fb.auth().signInWithEmailAndPassword(email,pw).catch(e=>{
+  el.style.display='block';
+  el.textContent=(e&&(e.code==='auth/invalid-credential'||e.code==='auth/wrong-password'||e.code==='auth/user-not-found'))?'아이디 또는 비밀번호가 맞지 않아요.':'로그인 실패: '+(e&&e.code||e);
+ });
+}
 function login(){
  const prov=new fb.auth.GoogleAuthProvider();
- prov.setCustomParameters({login_hint:ADMIN});
+ prov.setCustomParameters({login_hint:ADMINS[0]});
  fb.auth().signInWithPopup(prov).catch(e=>{
   const el=document.getElementById('loginErr');el.style.display='block';
   if(e&&e.code==='auth/popup-blocked'){el.textContent='팝업이 차단됐어요. 주소창의 팝업 차단 표시를 눌러 허용한 뒤, 버튼을 다시 눌러주세요.';}
@@ -147,7 +162,7 @@ function login(){
 fb.auth().onAuthStateChanged(u=>{
  const lb=document.getElementById('loginBox'), app=document.getElementById('app');
  if(!u){lb.style.display='block';app.style.display='none';return;}
- if((u.email||'').toLowerCase()!==ADMIN){
+ if(!ADMINS.includes((u.email||'').toLowerCase())){
   fb.auth().signOut();
   const el=document.getElementById('loginErr');el.style.display='block';
   el.textContent='관리자 계정이 아닙니다: '+u.email;
