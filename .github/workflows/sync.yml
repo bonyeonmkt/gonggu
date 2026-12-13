@@ -11,12 +11,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          curl -fL -o thumb.png "https://a74467d6-4af7-40e1-9747-39c77f86915b.frame.claudeusercontent.com/_f/1797139075-3fb8/thumb.png"
-          mkdir -p admin
-          curl -fL -o admin/index.html "https://a74467d6-4af7-40e1-9747-39c77f86915b.frame.claudeusercontent.com/_f/1797139075-3fb8/admin.html"
+          sed -i 's#gonggu/thumb.png"#gonggu/thumb.png?v=1213"#' index.html
+          grep -c 'thumb.png?v=1213' index.html
       - run: |
           git config user.name bonyeonmkt
           git config user.email bonyeonmkt@users.noreply.github.com
           git add -A
-          git commit -m "sync admin+thumb 1797139075-3fb8" || exit 0
+          git commit -m "og image url v=1213" || exit 0
           git push
