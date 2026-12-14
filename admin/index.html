@@ -52,8 +52,8 @@ body{background:#F2F4F6;color:#191F28;font-size:15px;padding-bottom:40px}
 .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#333D4B;color:#fff;font-size:13px;font-weight:600;padding:11px 18px;border-radius:99px;opacity:0;transition:.25s;pointer-events:none;z-index:99;white-space:nowrap}
 .toast.on{opacity:1}
 #app{display:none}
-.tabs{display:flex;gap:7px;margin-bottom:12px}
-.tab{flex:1;border:1.5px solid #E5E8EB;background:#fff;border-radius:13px;padding:10px 4px;font-size:13.5px;font-weight:800;color:#6B7684;cursor:pointer;text-align:center;line-height:1.3}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.tab{flex:1;min-width:0;border:1.5px solid #E5E8EB;background:#fff;border-radius:13px;padding:10px 2px;font-size:13px;white-space:nowrap;font-weight:800;color:#6B7684;cursor:pointer;text-align:center;line-height:1.3}
 .tab small{display:block;font-size:11px;font-weight:600;color:#8B95A1;margin-top:2px}
 .tab.on{color:#fff;border-color:var(--bc);background:var(--bc)}.tab.on small{color:rgba(255,255,255,.85)}
 .send .lk{font-size:12.5px;color:#4E5968;background:#F8F9FA;border-radius:10px;padding:10px 12px;word-break:break-all;margin-bottom:9px}
@@ -92,6 +92,7 @@ body{background:#F2F4F6;color:#191F28;font-size:15px;padding-bottom:40px}
 .he s{color:#B0A898}.he b{color:#191F28}
 .hb{display:inline-block;font-size:11px;font-weight:800;border-radius:5px;padding:1px 6px;margin-right:6px}
 .hb.n{background:#E6F2FF;color:#2F62A8}.hb.s{background:#EAF6EC;color:#2F6B3E}.hb.m{background:#FFE9D9;color:#C2510A}
+.delo{border:0;background:#FFF0F0;color:#D22;font-size:11px;font-weight:700;border-radius:7px;padding:3px 8px;margin-left:4px;cursor:pointer;vertical-align:1px}
 .resp .h{flex-wrap:wrap;gap:2px 10px}.resp .h em{white-space:nowrap}.resp .h span:last-child{white-space:nowrap}
 </style>
 </head>
@@ -127,7 +128,7 @@ body{background:#F2F4F6;color:#191F28;font-size:15px;padding-bottom:40px}
   <div class="card"><h2>주간 보고 카드 <small>넣을 품목만 선택</small></h2><div class="rcl" id="rcList"></div>
    <button class="cta" onclick="makeReport()">카드 이미지 저장</button></div>
   <details class="card pmc" id="pmCard"><summary><h2 style="margin:0">🛒 상품 관리 <small id="pmSub"></small></h2><span class="pmt">열기</span></summary><div style="margin-top:12px">
-   <label class="pmall"><input type="checkbox" id="pmAll" checked> 추가·수정·숨김을 한화·DB·KB 3개 몰에 똑같이 적용</label>
+   <label class="pmall"><input type="checkbox" id="pmAll" checked> 추가·수정·숨김을 모든 회사 몰(7곳)에 똑같이 적용</label>
    <div id="pmList"></div>
    <details class="pmAdd" id="pmAdd"><summary>＋ 새 상품 추가</summary>
     <div class="pf"><input id="nN" placeholder="상품명 (예: 핫팩 10개입)"><input id="nM" placeholder="한줄 설명 (예: 150g · 12시간 지속)">
@@ -167,10 +168,14 @@ const BASEP=P.map(p=>Object.assign({},p));
 const BRS=[
  {k:'hw',name:'한화생명',url:'https://bonyeonmkt.github.io/gonggu/',doc:'public/totals',bc:'#F37321',bt:'#fff',ac:'#D85E0C',g1:'#FFB37A',g2:'#F37321',lt:'#FDEEE2',bg:'#FFF4E8',ln:'#F1E4D6'},
  {k:'db',name:'DB손해보험',url:'https://bonyeonmkt.github.io/gonggu/db-x7q4/',doc:'public/totals_db',bc:'#007F42',bt:'#fff',ac:'#00703A',g1:'#8FCBA7',g2:'#007F42',lt:'#E2F2E8',bg:'#EEF7F1',ln:'#D3E8DA'},
+ {k:'sh',name:'신한라이프',url:'https://bonyeonmkt.github.io/gonggu/sh-r3t6/',doc:'public/totals_sh',bc:'#0046FF',bt:'#fff',ac:'#0039D1',g1:'#8CD2F5',g2:'#0046FF',lt:'#E6EEFF',bg:'#EEF3FF',ln:'#D6E2FA'},
+ {k:'dl',name:'DB생명',url:'https://bonyeonmkt.github.io/gonggu/dl-h6n3/',doc:'public/totals_dl',bc:'#007F42',bt:'#fff',ac:'#00703A',g1:'#8FCBA7',g2:'#007F42',lt:'#E2F2E8',bg:'#EEF7F1',ln:'#D3E8DA'},
+ {k:'ss',name:'삼성생명',url:'https://bonyeonmkt.github.io/gonggu/ss-k8w2/',doc:'public/totals_ss',bc:'#1428A0',bt:'#fff',ac:'#0F2080',g1:'#9AA8EA',g2:'#1428A0',lt:'#E7EBFA',bg:'#F3F5FD',ln:'#D3DAF5'},
+ {k:'mz',name:'메리츠화재',url:'https://bonyeonmkt.github.io/gonggu/mz-v4d7/',doc:'public/totals_mz',bc:'#EF3B24',bt:'#fff',ac:'#C42A16',g1:'#F6A595',g2:'#EF3B24',lt:'#FDE8E4',bg:'#FFF5F3',ln:'#F5D5CE'},
  {k:'kb',name:'KB손해보험',url:'https://bonyeonmkt.github.io/gonggu/kb-m2v9/',doc:'public/totals_kb',bc:'#FFBC00',bt:'#26282B',ac:'#8C734E',g1:'#FFD978',g2:'#FFBC00',lt:'#FFF3CC',bg:'#FFF8E0',ln:'#EFE3C2'}];
 let CUR=(()=>{try{const v=localStorage.getItem('adm_brand');return BRS.find(b=>b.k===v)?v:'hw';}catch(e){return 'hw';}})();
 const B=()=>BRS.find(b=>b.k===CUR);
-const brandOf=r=>r.brand||(/^db_/.test(r._id||'')?'db':(/^kb_/.test(r._id||'')?'kb':'hw'));
+const brandOf=r=>r.brand||((m=>m?m[1]:'hw')(/^(db|kb|sh|ss|mz|dl)_/.exec(r._id||'')));
 let ALL=[];
 async function setBrand(k){CUR=k;try{localStorage.setItem('adm_brand',k);}catch(e){} DOCS=ALL.filter(r=>brandOf(r)===CUR); applyP(); renderAll(); if(!CAT[k]){await loadCat(k); applyP(); renderAll();}}
 function brCount(k){const m=new Set();ALL.filter(r=>brandOf(r)===k).forEach(r=>m.add(((r.branch||'').trim()||'-').replace(/\s+/g,'').replace(/지점$/,'')));return m.size;}
@@ -378,7 +383,7 @@ function renderAll(){
   const head=`<div class="h"><span>${esc(g.branch)} · 총 ${fmt(g.total)}개 · ${fmt(g.amount)}원${g.people.length>1?' <em>담당자 '+g.people.length+'명 합산</em>':''}</span><span>${dd.getMonth()+1}/${dd.getDate()} ${String(dd.getHours()).padStart(2,'0')}:${String(dd.getMinutes()).padStart(2,'0')}</span></div>`;
   const body=g.people.map(r=>{
    const its=Object.keys(r.items||{}).map(k=>{const p=P.find(x=>x.id===k);return p?`${p.name} ${fmt(r.items[k])}개`:'';}).filter(Boolean).join(' · ');
-   return `<div class="d">${esc(r.name||'-')} — ${esc(its)}${r.tel?` · ${esc(r.tel)}`:''}${r.memo?`<br>“${esc(r.memo)}”`:''}</div>`;
+   return `<div class="d">${esc(r.name||'-')} — ${esc(its)}${r.tel?` · ${esc(r.tel)}`:''}${r.memo?`<br>“${esc(r.memo)}”`:''} <button class="delo" onclick="delOrder('${esc(r._id||'')}')">삭제</button></div>`;
   }).join('');
   const H=[];
   g.people.forEach(r=>{const pid=(r.tel||'').replace(/\D/g,'')||r.name||'-';
@@ -401,6 +406,15 @@ function renderAll(){
  const rc=document.getElementById('rcList');
  if(rc.dataset.built!==P.map(p=>p.id).join()){rc.dataset.built=P.map(p=>p.id).join();
   rc.innerHTML=P.map(p=>`<label class="rci"><input type="checkbox" id="rc_${p.id}" checked> ${esc(p.name)}</label>`).join('');}
+}
+async function delOrder(id){
+ const o=ALL.find(x=>x._id===id); if(!id||!o)return;
+ if(!confirm(`${o.branch||''} ${o.name||''} 님의 신청을 삭제할까요?\n삭제하면 되돌릴 수 없고, 고객 화면 집계도 같이 다시 맞춥니다.`))return;
+ try{
+  await db.doc('orders/'+id).delete();
+  ALL=ALL.filter(x=>x._id!==id); DOCS=ALL.filter(r=>brandOf(r)===CUR);
+  await publishTotals(); renderAll(); toast('삭제했어요 — 고객 화면 숫자도 다시 맞췄어요');
+ }catch(e){toast('삭제 실패: '+(e&&e.code||e));}
 }
 async function publishTotals(){
  try{
