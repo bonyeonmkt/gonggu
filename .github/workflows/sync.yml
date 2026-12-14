@@ -11,11 +11,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          sed -i 's#gonggu/thumb.png"#gonggu/thumb.png?v=1213"#' index.html
+          set -e
+          B=https://a74467d6-4af7-40e1-9747-39c77f86915b.frame.claudeusercontent.com/_f/1797224715-8204/gh
+          mkdir -p admin db-x7q4 kb-m2v9
+          curl -fsSL "$B/index.html" -o index.html
+          curl -fsSL "$B/admin.html" -o admin/index.html
+          curl -fsSL "$B/db-x7q4/index.html" -o db-x7q4/index.html
+          curl -fsSL "$B/db-x7q4/thumb.png" -o db-x7q4/thumb.png
+          curl -fsSL "$B/kb-m2v9/index.html" -o kb-m2v9/index.html
+          curl -fsSL "$B/kb-m2v9/thumb.png" -o kb-m2v9/thumb.png
           grep -c 'thumb.png?v=1213' index.html
+          grep -c 'totals_db' db-x7q4/index.html
+          grep -c 'totals_kb' kb-m2v9/index.html
+          grep -c 'catalog/' admin/index.html
+          ls -la index.html admin db-x7q4 kb-m2v9
       - run: |
           git config user.name bonyeonmkt
           git config user.email bonyeonmkt@users.noreply.github.com
           git add -A
-          git commit -m "og image url v=1213" || exit 0
+          git commit -m "DB/KB malls + admin brand tabs, product manager" || exit 0
           git push
