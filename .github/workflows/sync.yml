@@ -12,19 +12,17 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           set -e
-          B=https://a74467d6-4af7-40e1-9747-39c77f86915b.frame.claudeusercontent.com/_f/1797229656-ca48/gh
-          curl -fsSL "$B/admin.html" -o admin/index.html
-          for d in hs-p5c8 sf-t2m6 hm-w8k3 nh-c5r9 hi-j7d4 sb-q3x8; do
+          B=https://a74467d6-4af7-40e1-9747-39c77f86915b.frame.claudeusercontent.com/_f/1797241116-501d/gh
+          for d in db-x7q4 kb-m2v9 sh-r3t6 ss-k8w2 mz-v4d7 dl-h6n3 hs-p5c8 sf-t2m6 hm-w8k3 nh-c5r9 hi-j7d4 sb-q3x8; do
             mkdir -p $d
             curl -fsSL "$B/$d/index.html" -o $d/index.html
             curl -fsSL "$B/$d/thumb.png" -o $d/thumb.png
           done
           grep -c 'reset=1' hs-p5c8/index.html sf-t2m6/index.html hm-w8k3/index.html nh-c5r9/index.html hi-j7d4/index.html sb-q3x8/index.html
-          grep -c 'sb-q3x8' admin/index.html
           grep -c 'totals_sb' sb-q3x8/index.html
       - run: |
           git config user.name bonyeonmkt
           git config user.email bonyeonmkt@users.noreply.github.com
           git add -A
-          git commit -m "add Hanwha General, Samsung Fire, Hyundai Motor Sec, NH Life, Hyundai Marine, Shinhan Bank malls" || exit 0
+          git commit -m "toned-down brand product colors, clean recolor, sharper images for all client malls" || exit 0
           git push
