@@ -157,17 +157,30 @@ let P=[
  {id:'towel4',  nw:1, name:'사계절 자수 수건 4종 세트', mt:'계절 자수 극세사 수건, 손잡이 선물 케이스', price:9750, low:0, goal:3000, nodrop:true},
  {id:'dehum',   nw:1, name:'옷걸이 제습제 2개입', mt:'겨울 옷장 습기·냄새 걱정 덜기', price:1690, low:0, goal:3000, nodrop:true},
  {id:'ottogi',  nw:1, name:'오뚜기 한끼 뚝딱 세트', mt:'라면 3종에 밥까지, 든든한 한 끼', price:4680, low:0, goal:3000, nodrop:true},
- {id:'gim',     nw:1, name:'서천 곱창돌김 선물세트', mt:'설 명절 인사로 반가운 곱창돌김 3캔', price:5200, low:0, goal:3000, nodrop:true},
+ {id:'gim',     nw:1, name:'광천김 선물세트', mt:'4g x 16봉, 온 가족이 즐기는 재래김', price:5200, low:0, goal:3000, nodrop:true},
  {id:'cook5',   nw:1, name:'프리미엄 요리 5종 세트', mt:'명절 요리에 꼭 쓰는 기본 양념 5종', price:10400, low:0, goal:3000, nodrop:true},
  {id:'ktowel',  nw:1, name:'뽑아쓰는 키친타올', mt:'주방에서 한 장씩 쏙 뽑아 쓰기', price:910, low:0, goal:3000, nodrop:true},
  {id:'tissue6', nw:1, name:'미니 포켓티슈 6개입', mt:'가방 속에 쏙, 휴대용 미니 티슈', price:1040, low:0, goal:3000, nodrop:true},
- {id:'homeset',name:'데일리 홈세트 3종', mt:'위생장갑·지퍼백·크린백, 명절 주방 한 번에', price:1420, low:0, goal:15000, nodrop:true},
+ {id:'homeset',rk:1, name:'데일리 홈세트 3종', mt:'위생장갑 50매·지퍼백 10매·크린백 50매', price:1420, low:0, goal:15000, nodrop:true},
  {id:'glove15',name:'부직포 청소장갑 15매', mt:'설맞이 대청소, 끼고 닦고 버리면 끝', price:1180, low:1120, goal:3000, drop:5000},
  {id:'warmsp', name:'온감 스폰지 3입', mt:'뜨거운 물에 말랑, 명절 기름때 쏙', price:1640, low:1560, goal:3000, drop:5000},
  {id:'pill10', name:'10칸 접이식 약통', mt:'하루치 약·영양제 한 번에 정리', price:1040, low:930, goal:3000, drop:5000},
  {id:'sealer', name:'미니 봉지 씰링기', mt:'충전식·자석 부착, 명절 간식 밀봉', price:2610, low:0, goal:5000, nodrop:true},
- {id:'wash',   lst:1, name:'양면 극세사 세차타월', mt:'세차부터 집안 청소까지, 앞뒤로 쓰는 극세사', price:980, low:0, goal:2000, nodrop:true},
- {id:'scrub',  lst:1, name:'행주·수세미 3종 세트', mt:'건조가 빨라 위생적인 실용 주방 3종', price:980, low:0, goal:2000, nodrop:true},
+ {id:'wash',   lst:1, rk:2, name:'양면 극세사 세차타월', mt:'세차부터 집안 청소까지, 앞뒤로 쓰는 극세사', price:980, low:0, goal:2000, nodrop:true},
+ {id:'scrub',  lst:1, rk:3, name:'행주·수세미 3종 세트', mt:'건조가 빨라 위생적인 실용 주방 3종', price:980, low:0, goal:2000, nodrop:true},
+];
+const ARC=[
+ {id:'gimgc',  arc:1, name:'서천 곱창돌김 선물세트', mt:'설 명절 인사로 반가운 곱창돌김 3캔', price:5200, low:0, goal:3000, nodrop:true},
+ {id:'hmask',  arc:1, name:'가습 마스크 2매', mt:'건조한 1월, 촉촉한 호흡기 보습', price:1880, low:0, goal:5000, nodrop:true},
+ {id:'wipe',   arc:1, name:'안경닦이 24매 세트', mt:'김서림 잦은 한파철 필수템', price:1280, low:1190, goal:5000, drop:10000},
+ {id:'roller', arc:1, name:'미니 돌돌이', mt:'물로 씻어 계속 쓰는 겨울 니트 필수', price:840, low:740, goal:3000, drop:5000},
+ {id:'rbag',   arc:1, name:'리유저블백', mt:'설 장보기 든든한 에코백', price:0, low:0, goal:5000, drop:10000},
+ {id:'kamill', arc:1, name:'카밀 핸드크림 2종', mt:'건조한 손에 올리브영 1위 핸드크림', price:0, low:0, open:true, tag:'프리미엄'},
+ {id:'vacuum', arc:1, name:'진공 저장 용기 4종 세트', mt:'용기 3종 + 진공 펌프', price:7500, low:0, goal:3000, nodrop:true},
+ {id:'cable',  arc:1, name:'3in1 캡슐 충전 케이블', mt:'캡슐 케이스 · 고리 휴대', price:1500, low:0, goal:3000, nodrop:true},
+ {id:'umb',    arc:1, name:'LED 손전등 자동 우산', mt:'손잡이 LED · 자동 장우산', price:3900, low:0, goal:3000, nodrop:true},
+ {id:'pen',    arc:1, name:'비상탈출 볼펜', mt:'유리 파쇄 팁 · 볼펜 겸용', price:1200, low:0, goal:3000, nodrop:true},
+ {id:'bag',    arc:1, name:'분리수거 봉투 50L 40매입', mt:'뽑아쓰는 투명 · 배접 마감', price:3500, low:0, goal:3000, nodrop:true},
 ];
 const TBD=p=>!(p.price>0);
 const HASDROP=p=>!p.nodrop&&!p.open&&!TBD(p)&&p.low>0&&p.low<p.price;
@@ -176,7 +189,7 @@ const DROPP=p=>HASDROP(p)?(p.drop||8000):(p.open?Infinity:GOALP(p));
 const BARMAX=p=>p.open?1:(HASDROP(p)?DROPP(p):GOALP(p));
 const PTX=p=>TBD(p)?'단가 확인 중':(HASDROP(p)?`${fmt(p.price)}원 → ${fmt(p.low)}원`:`${fmt(p.price)}원`);
 const ROUND='2027-01-R1';
-const BASEP=P.map(p=>Object.assign({},p));
+const BASEP=P.concat(ARC).map(p=>Object.assign({},p));
 const BRS=[
  {k:'hw',name:'한화생명',url:'https://bonyeonmkt.github.io/gonggu/',doc:'public/totals',bc:'#F37321',bt:'#fff',ac:'#D85E0C',g1:'#FFB37A',g2:'#F37321',lt:'#FDEEE2',bg:'#FFF4E8',ln:'#F1E4D6'},
  {k:'hs',name:'한화손해보험',url:'https://bonyeonmkt.github.io/gonggu/hs-p5c8/',doc:'public/totals_hs',bc:'#F37321',bt:'#fff',ac:'#D85E0C',g1:'#FFB37A',g2:'#F37321',lt:'#FDEEE2',bg:'#FFF4E8',ln:'#F1E4D6'},
@@ -239,7 +252,9 @@ const isBase=id=>!!BASEP.find(p=>p.id===id);
 async function loadCat(k){
  let list=null;
  try{const d=await db.doc('catalog/'+k).get(); if(d.exists){list=JSON.parse(d.data().json||'[]');}}catch(e){}
- if(!Array.isArray(list)||!list.length)list=BASEP.map(p=>({id:p.id,name:p.name,mt:p.mt||'',price:p.price,low:p.low}));
+ if(!Array.isArray(list)||!list.length)list=[];
+ const have=new Set(list.map(c=>c.id));
+ BASEP.forEach(p=>{if(!have.has(p.id))list.push(Object.assign({id:p.id,name:p.name,mt:p.mt||'',price:p.price,low:p.low},p.arc?{hide:true}:{}));});
  CAT[k]=list;
  await Promise.all(list.filter(c=>c.img&&!CIMG[k+'_'+c.id]).map(async c=>{try{const g=await db.doc('catimg/'+k+'_'+c.id).get();if(g.exists)CIMG[k+'_'+c.id]=g.data().d;}catch(e){}}));
  return list;
@@ -255,7 +270,7 @@ function renderPM(){
  const list=CAT[CUR]; const el=document.getElementById('pmList'); if(!el)return;
  if(!list){el.innerHTML='<div class="empty">불러오는 중…</div>';return;}
  document.getElementById('pmSub').textContent=`${B().name} 몰 · 노출 ${list.filter(c=>!c.hide).length}종`;
- el.innerHTML=list.map(c=>{const im=CIMG[CUR+'_'+c.id];
+ el.innerHTML=list.map(c=>{const bp=BASEP.find(p=>p.id===c.id); const im=CIMG[CUR+'_'+c.id]||(bp&&bp.arc?B().url+'arc/'+c.id+'.jpg':'');
   return `<div class="pm${c.hide?' off':''}" id="pm-${c.id}">${im?`<img src="${im}" alt="">`:''}<div class="i"><b>${esc(c.name)}</b><span>${PTX(Object.assign({},BASEP.find(p=>p.id===c.id)||{},c,{price:+c.price||0,low:+c.low||0}))}${c.mt?' · '+esc(c.mt):''}</span></div>
    <button onclick="editProd('${c.id}')">수정</button><button onclick="toggleProd('${c.id}')">${c.hide?'보이기':'숨기기'}</button>${isBase(c.id)?'':`<button class="dl" onclick="delProd('${c.id}')">삭제</button>`}</div>`;}).join('');
 }
