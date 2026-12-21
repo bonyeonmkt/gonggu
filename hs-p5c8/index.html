@@ -94,7 +94,7 @@ header{background:#fff;border-bottom:1px solid #E5E8EB;position:sticky;top:0;z-i
 .pr.drop{color:#D85E0C}
 .dn b{color:#D85E0C}
 
-.ptag{position:absolute;top:10px;left:10px;background:rgba(25,31,40,.78);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:4px 9px;letter-spacing:-0.2px}
+.ptag.ss1{background:#D6342C;font-size:12.5px;padding:5px 11px 5px 6px;display:inline-flex;align-items:center;gap:5px}.ptag.ss2{background:#C08A1E;font-size:12.5px;padding:5px 11px}.ptag .fu{font-style:normal;width:19px;height:19px;border-radius:50%;background:#F5C84C;color:#9E1B14;font-family:"Noto Serif CJK KR","Noto Serif KR",serif;font-weight:900;font-size:12.5px;display:inline-flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1.5px #E0A92A}.ptag{position:absolute;top:10px;left:10px;background:rgba(25,31,40,.78);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:4px 9px;letter-spacing:-0.2px}
 .cb .pr.tbd{font-size:14.5px;color:#8B95A1}
 .qbadge{position:absolute;top:10px;right:10px;background:#F37321;color:#fff;font-size:12.5px;font-weight:800;border-radius:999px;padding:5px 11px;display:none;box-shadow:0 2px 8px rgba(243,115,33,.35)}
 .cb{padding:12px 13px 11px;display:flex;flex-direction:column;flex:1}
@@ -355,15 +355,15 @@ async function fbSubmit(data,prev){
 }
 
 const P = [
- {id:'tteok',   nw:1, name:'떡국 & 사골곰탕 세트', mt:'설 아침 떡국 한 상, 한 상자로 준비', price:4680, low:0, goal:3000, nodrop:true},
- {id:'sheep',   nw:1, name:'보들보들 양 행주', mt:'흡수 잘 되는 극세사, 귀여운 양 모양', price:1040, low:0, goal:3000, nodrop:true},
- {id:'sheepdoll',nw:1, name:'양 인형 탈부착 행주', mt:'인형은 떼고 행주만 빨아 쓰는 극세사', price:1690, low:0, goal:3000, nodrop:true},
+ {id:'tteok', ord:1, ss:1, stag:'<i class="fu">福</i>설 시즌',   nw:1, name:'떡국 & 사골곰탕 세트', mt:'설 아침 떡국 한 상, 한 상자로 준비', price:4680, low:0, goal:3000, nodrop:true},
+ {id:'sheep', ord:2, ss:2, stag:'🐑 신년 시즌',   nw:1, name:'보들보들 양 행주', mt:'흡수 잘 되는 극세사, 귀여운 양 모양', price:1040, low:0, goal:3000, nodrop:true},
+ {id:'sheepdoll', ord:5, ss:2, stag:'🐑 신년 시즌',nw:1, name:'양 인형 탈부착 행주', mt:'인형은 떼고 행주만 빨아 쓰는 극세사', price:1690, low:0, goal:3000, nodrop:true},
  {id:'clean3',  nw:1, name:'스위트 청소세트', mt:'고무장갑·극세사 행주·수세미, 설맞이 대청소', price:1040, low:0, goal:3000, nodrop:true},
  {id:'towel4',  nw:1, name:'사계절 자수 수건 4종 세트', mt:'계절 자수 극세사 수건, 손잡이 선물 케이스', price:9750, low:0, goal:3000, nodrop:true},
  {id:'dehum',   nw:1, name:'옷걸이 제습제 2개입', mt:'겨울 옷장 습기·냄새 걱정 덜기', price:1690, low:0, goal:3000, nodrop:true},
  {id:'ottogi',  nw:1, name:'오뚜기 한끼 뚝딱 세트', mt:'라면 3종에 밥까지, 든든한 한 끼', price:4680, low:0, goal:3000, nodrop:true},
- {id:'gim',     nw:1, name:'광천김 선물세트', mt:'4g x 16봉, 온 가족이 즐기는 재래김', price:5200, low:0, goal:3000, nodrop:true},
- {id:'cook5',   nw:1, name:'프리미엄 요리 5종 세트', mt:'명절 요리에 꼭 쓰는 기본 양념 5종', price:10400, low:0, goal:3000, nodrop:true},
+ {id:'gim', ord:3, ss:1, stag:'<i class="fu">福</i>설 시즌',     nw:1, name:'광천김 선물세트', mt:'4g x 16봉, 온 가족이 즐기는 재래김', price:5200, low:0, goal:3000, nodrop:true},
+ {id:'cook5', ord:4, ss:1, stag:'<i class="fu">福</i>설 시즌',   nw:1, name:'프리미엄 요리 5종 세트', mt:'명절 요리에 꼭 쓰는 기본 양념 5종', price:10400, low:0, goal:3000, nodrop:true},
  {id:'ktowel',  nw:1, name:'뽑아쓰는 키친타올', mt:'주방에서 한 장씩 쏙 뽑아 쓰기', price:910, low:0, goal:3000, nodrop:true},
  {id:'tissue6', nw:1, name:'미니 포켓티슈 6개입', mt:'가방 속에 쏙, 휴대용 미니 티슈', price:1040, low:0, goal:3000, nodrop:true},
  {id:'homeset',rk:1, name:'데일리 홈세트 3종', mt:'위생장갑 50매·지퍼백 10매·크린백 50매', price:1420, low:0, goal:15000, nodrop:true},
@@ -437,10 +437,10 @@ function dynHtml(p){
  <div class="pr${drop?' drop':''}${TBD(p)?' tbd':''}" style="margin-bottom:10px">${pr}</div>`;
 }
 function render(){
- const sorted=[...P].sort((a,b)=>((a.nw?0:(a.rk||4))-(b.nw?0:(b.rk||4)))||(((ACC[b.id]||0)/(b.open?1e9:GOALP(b)))-((ACC[a.id]||0)/(a.open?1e9:GOALP(a)))));
+ const sorted=[...P].sort((a,b)=>((a.ord||99)-(b.ord||99))||((+a.price||1e9)-(+b.price||1e9))||(((ACC[b.id]||0)/(b.open?1e9:GOALP(b)))-((ACC[a.id]||0)/(a.open?1e9:GOALP(a)))));
  document.getElementById('grid').innerHTML=sorted.map(p=>`
   <div class="card${Q[p.id]>0?' sel':''}${(ACC[p.id]||0)>=GOALP(p)?' ok':''}" id="c-${p.id}">
-   <div class="imw" onclick="openGal('${p.id}')"><img src="${IMG[p.id]}" alt="">${p.tag?`<span class="ptag">${p.tag}</span>`:''}
+   <div class="imw" onclick="openGal('${p.id}')"><img src="${IMG[p.id]}" alt="">${p.stag?`<span class="ptag ss${p.ss}">${p.stag}</span>`:(p.tag?`<span class="ptag">${p.tag}</span>`:'')}
     <div class="qbadge" id="b-${p.id}" style="${Q[p.id]>0?'display:block':''}">${Q[p.id]>0?fmt(Q[p.id])+'개':''}</div></div>
    ${(ACC[p.id]||0)>=GOALP(p)?`<div class="strip ok"><b>✓</b>제작 확정 · ${fmt(ACC[p.id])}개</div>`:`<div class="strip no">${(ACC[p.id]||0)>0?fmt(ACC[p.id])+'개 주문':'주문 접수 중'}</div>`}
    <div class="cb">
